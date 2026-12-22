@@ -1,0 +1,107 @@
+{
+ "note": "Copied from manufacturer datasheets. area_m2 is gross module area (length x width). noct_800 = 800 W/m2 at cell temperature 47 C.",
+ "modules": [
+  {
+   "id": "kyocera-kc200gt",
+   "manufacturer": "Kyocera",
+   "model": "KC200GT",
+   "technology": "multicrystalline Si",
+   "cells_in_series": 54,
+   "length_mm": 1425,
+   "width_mm": 990,
+   "area_m2": 1.41075,
+   "stc": {
+    "p_mp": 200,
+    "v_mp": 26.3,
+    "i_mp": 7.61,
+    "v_oc": 32.9,
+    "i_sc": 8.21
+   },
+   "pmax_tolerance_pct": [
+    -5,
+    10
+   ],
+   "noct_C": 47,
+   "noct_800": {
+    "p_mp": 142,
+    "v_mp": 23.2,
+    "i_mp": 6.13,
+    "v_oc": 29.9,
+    "i_sc": 6.62
+   },
+   "alpha_sc_A_per_K": 0.00318,
+   "beta_voc_V_per_K": -0.123,
+   "source_url": "https://www.energymatters.com.au/images/kyocera/KC200GT.pdf",
+   "retrieved": "2026-12-22",
+   "source_note": "Text extracted from PDF; compare once by eye."
+  },
+  {
+   "id": "kyocera-kc175gt",
+   "manufacturer": "Kyocera",
+   "model": "KC175GT",
+   "technology": "multicrystalline Si",
+   "cells_in_series": 48,
+   "length_mm": 1290,
+   "width_mm": 990,
+   "area_m2": 1.2771,
+   "stc": {
+    "p_mp": 175,
+    "v_mp": 23.6,
+    "i_mp": 7.42,
+    "v_oc": 29.2,
+    "i_sc": 8.09
+   },
+   "pmax_tolerance_pct": [
+    -5,
+    10
+   ],
+   "noct_C": 47,
+   "noct_800": {
+    "p_mp": 125,
+    "v_mp": 20.9,
+    "i_mp": 5.99,
+    "v_oc": 26.5,
+    "i_sc": 6.53
+   },
+   "alpha_sc_A_per_K": 0.00318,
+   "beta_voc_V_per_K": -0.109,
+   "source_url": "https://alt-tech.com.au/wp-content/uploads/2022/12/a_data-sheet-Kyocera-KC175GT.pdf",
+   "retrieved": "2026-12-22",
+   "source_note": "Text extracted from PDF; compare once by eye."
+  },
+  {
+   "id": "kyocera-kc50t",
+   "manufacturer": "Kyocera",
+   "model": "KC50T",
+   "technology": "multicrystalline Si",
+   "cells_in_series": 36,
+   "length_mm": 639,
+   "width_mm": 652,
+   "area_m2": 0.416628,
+   "stc": {
+    "p_mp": 54,
+    "v_mp": 17.4,
+    "i_mp": 3.11,
+    "v_oc": 21.7,
+    "i_sc": 3.31
+   },
+   "pmax_tolerance_pct": [
+    -5,
+    10
+   ],
+   "noct_C": 47,
+   "noct_800": {
+    "p_mp": 38,
+    "v_mp": 15.3,
+    "i_mp": 2.49,
+    "v_oc": 19.7,
+    "i_sc": 2.67
+   },
+   "alpha_sc_A_per_K": 0.00133,
+   "beta_voc_V_per_K": -0.0821,
+   "source_url": "https://manuals.online/kyocera/solar-panel/kc50t/user-manual/2elvm",
+   "retrieved": "2026-12-22",
+   "source_note": "Third-party copy of the manual; compare once by eye. Closest in size to a bench test panel."
+  }
+ ]
+}
