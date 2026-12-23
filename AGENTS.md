@@ -29,7 +29,7 @@ P0 is done when:
 - Function and field names carry units where ambiguous (`t_cell_c`, `irradiance_w_m2`). Say "cell temperature", never just "temperature".
 - Code and technical docs in English. User guide and delivery report in Turkish.
 - Commit locally after each working step. Do not push.
-- The owner is an EEE student who must defend this project in interviews: comment the reason behind numerical choices, not the syntax.
+- Comment the reason behind numerical choices, not the syntax.
 - Never commit passwords, API keys, tokens or `.env` files.
 - Append every new decision to `docs/decisions.md`: date, decision, reason, source file.
 
