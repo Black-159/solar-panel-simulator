@@ -13,3 +13,6 @@ frontend/dist/
 frontend/node_modules/
 *.tsbuildinfo
 .playwright-mcp/
+
+# Measured curves downloaded by backend/scripts/field_validation.py (about 53 MB)
+data/field/
