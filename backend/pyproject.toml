@@ -12,4 +12,4 @@ extend-exclude = [".venv"]
 select = ["E", "F", "W", "I", "B", "UP", "NPY", "SIM"]
 
 [tool.ruff.lint.per-file-ignores]
-"scripts/validate.py" = ["E501"]  # Markdown tables cannot be wrapped
+"scripts/*.py" = ["E501"]  # Markdown tables cannot be wrapped
