@@ -1,27 +1,38 @@
 # Progress
 
 ## State
-P0 complete (22 Dec 2026). P1 not started; waiting for the owner.
+Simulator (P0), comparison features (P1), fault lab and diagnosis complete (25 Dec 2026). The next step is hardware.
 
 ## Done
-- Engine: model, solver, estimator (`backend/pv_engine`)
-- Tests and generated validation report (`docs/validation-report.md`)
-- FastAPI layer, React UI, `start.ps1`
-- Runtime checked in a clean venv without pvlib: API started, one simulation run
-- UI checked in a browser: irradiance and cell temperature update both curves
+- Engine: healthy panel, faults, measured curves, fingerprint, diagnosis, virtual tracer (`backend/pv_engine`)
+- Reports written by scripts: against pvlib, against measured panels, simulation study for the device (`docs/`)
+- FastAPI layer, React UI with three views, `start.ps1`
+- P1: keep and compare curves, irradiance and temperature sweeps, CSV export
+- Tests for the engine, the API and the CSV reader; GitHub Actions runs them
 
 ## Next
-P1: parameter sweeps, comparison (freeze a curve) and data export.
+The I-V tracer for a 10 to 20 W panel. It writes the CSV format described in the README. What the
+simulation in `docs/fault-study.md` says about its parts:
 
-## Not done, from specification phases 1 to 5
-- Saving custom panels, JSON import and export of profiles
-- Turkish UI, SVG graph export (PNG works from the chart toolbar)
-- `docs/architecture.md`, `docs/references.md`, `docs/roadmap.md`, Turkish user guide, CHANGELOG
-  (structure is in README, sources in `docs/handoff.md`)
-- No automated frontend tests; the UI was checked by hand-written browser steps
+- The irradiance sensor only matters for dirt. For that it must be good to about 2 %; with 5 % a loss
+  of 5 % through dirt is hardly ever seen. Every other fault is found without it.
+- The load does not have to reach 0 V. Stopping at 3 V costs a few more false alarms.
+- 20 points per sweep are enough. Low noise matters more, because noise causes false alarms.
+- A few sweeps of the healthy panel at different irradiance are needed first. Without them the
+  resistance of the cables looks like a fault.
 
 ## Open
+- Leakage, dirt and shorted groups have no measured curves with a known answer yet. Measure them with
+  the device: a resistor across the panel, a grey foil over it, a wire across one bypass diode.
+- A harder test for false alarms exists: one year of I-V curves in three climates from NREL
+  (doi 10.21948/1811521). Its site needs a browser and a login, so the script does not fetch it.
 - Datasheet values came from PDF text extraction. Owner compares them once with the PDFs (links in
   `reference/datasheet_modules.json`).
 - `backend/requirements.txt` pins direct dependencies only, not transitive ones.
 - FastAPI's test client prints a deprecation warning about httpx. Harmless today.
+
+## Not done
+- Two faults at once other than dirt and one more, cells shaded to different depths, breakdown of a
+  cell in reverse
+- Saving custom panels, Turkish UI
+- No automated browser tests; the UI was checked with a scripted browser by hand
