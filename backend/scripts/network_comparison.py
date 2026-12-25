@@ -10,6 +10,7 @@ Needs scikit-learn, which nothing else in the project uses:
 """
 
 import argparse
+import os
 import sys
 import time
 from datetime import date
@@ -147,6 +148,7 @@ def compare(data: Path, per_class: int, pool) -> list[dict]:
                 start = time.perf_counter()
                 answers.append(method(curves))
                 seconds.append((time.perf_counter() - start) / len(curves))
+            seconds[-1] *= os.cpu_count() or 1  # the pool shares the work of the physical method
             out.append({"panel": panel, "kind": kind, "curves": len(curves), "seconds": seconds,
                         "right": [sum(a == t for a, t in zip(found, truth, strict=True))
                                   for found in answers]})
@@ -179,7 +181,10 @@ sections 3 and 4. "Simulated" are new curves with errors, {TEST_CURVES_PER_CLASS
 {table}
 
 - **Naming the fault does not decide between the two.** A small network, trained on nothing but
-  simulations of the same panel, handles the measured curves as well as the physical method.
+  simulations of the same panel, handles the measured curves as well as the physical method. On the
+  harder simulated curves it is slightly ahead, if it was trained on curves with errors.
+- The network trained on perfect curves falls behind there. The errors of the tracer belong in the
+  training data.
 - The network answers in {fast:.1f} ms per curve, the physical method in {slow:.1f} s. A network would even fit on a
   microcontroller.
 - The physical method gives the size of the fault with an uncertainty, can answer "unexplained", and
