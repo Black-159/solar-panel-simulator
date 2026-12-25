@@ -1,12 +1,26 @@
 import type { Fit, Simulation } from "./api";
 import { Section } from "./InputPanel";
+import type { Kept } from "./SimulatorTab";
 
-function Row({ label, value, unit }: { label: string; value: string; unit?: string }) {
+export function Row({ label, value, unit }: { label: string; value: string; unit?: string }) {
   return (
     <div className="flex items-baseline gap-2">
       <span className="flex-1 text-muted">{label}</span>
       <span className="font-medium tabular-nums">{value}</span>
-      <span className="w-8 text-muted">{unit}</span>
+      <span className="w-10 text-muted">{unit}</span>
+    </div>
+  );
+}
+
+/** The one number a panel of results is about. */
+export function Headline(props: { label: string; value: string; unit: string; testId?: string }) {
+  return (
+    <div className="flex items-baseline gap-2">
+      <span className="flex-1 text-muted">{props.label}</span>
+      <span className="text-2xl font-semibold tabular-nums" data-testid={props.testId}>
+        {props.value}
+      </span>
+      <span className="w-10 text-muted">{props.unit}</span>
     </div>
   );
 }
@@ -32,13 +46,7 @@ export function ResultsPanel({ result, areaKnown }: { result: Simulation; areaKn
         <p className="text-muted">
           At {result.irradiance_w_m2} W/m² and {result.t_cell_c} °C cell temperature
         </p>
-        <div className="flex items-baseline gap-2">
-          <span className="flex-1 text-muted">Pmax</span>
-          <span className="text-2xl font-semibold" data-testid="pmax">
-            {result.p_max_w.toFixed(2)}
-          </span>
-          <span className="w-8 text-muted">W</span>
-        </div>
+        <Headline label="Pmax" value={result.p_max_w.toFixed(2)} unit="W" testId="pmax" />
         <Row label="Voc" value={result.v_oc_v.toFixed(3)} unit="V" />
         <Row label="Isc" value={result.i_sc_a.toFixed(3)} unit="A" />
         <Row label="Vmp" value={result.v_mp_v.toFixed(3)} unit="V" />
@@ -70,6 +78,40 @@ export function ResultsPanel({ result, areaKnown }: { result: Simulation; areaKn
         <Row label="Worst curve residual" value={result.max_curve_residual_a.toExponential(1)} unit="A" />
       </Section>
     </>
+  );
+}
+
+export function KeptPanel({ kept }: { kept: Kept[] }) {
+  return (
+    <Section title="Kept curves">
+      <table className="w-full tabular-nums">
+        <thead className="text-left text-muted">
+          <tr>
+            <th className="font-normal">Curve</th>
+            <th className="text-right font-normal">Pmax (W)</th>
+            <th className="text-right font-normal">Voc (V)</th>
+            <th className="text-right font-normal">Isc (A)</th>
+          </tr>
+        </thead>
+        <tbody>
+          {kept.map(({ id, name, result }, n) => (
+            <tr key={id} className="border-t border-line align-top">
+              <td className="py-1 pr-1">
+                <span
+                  aria-hidden
+                  className="mr-1.5 inline-block h-0.5 w-3 align-middle"
+                  style={{ background: `var(--kept-${n + 1})` }}
+                />
+                {name}
+              </td>
+              <td className="py-1 text-right">{result.p_max_w.toFixed(1)}</td>
+              <td className="py-1 pl-2 text-right">{result.v_oc_v.toFixed(2)}</td>
+              <td className="py-1 pl-2 text-right">{result.i_sc_a.toFixed(2)}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </Section>
   );
 }
 
